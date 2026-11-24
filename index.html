@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09243d">
+  <title>Julekalenderquiz</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+  <div class="page-shell">
+    <header class="site-header">
+      <p class="eyebrow">❄ En liten dose jul hver dag ❄</p>
+      <h1>Julekalenderquiz</h1>
+      <p class="subtitle">Svar på dagens spørsmål og samle poeng!</p>
+      <p class="date-line" id="date-line"></p>
+    </header>
+
+    <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+    <main>
+      <section class="view calendar-view" id="calendar-view" aria-labelledby="calendar-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">24 små pakker</p>
+            <h2 id="calendar-heading">Velg en luke</h2>
+          </div>
+          <button class="button button-secondary" type="button" data-view="leaderboard">🏆 Se topplisten</button>
+        </div>
+        <p class="calendar-hint">Dagens luke kan også åpnes med Enter-tasten.</p>
+        <div class="calendar-grid" id="calendar-grid" aria-label="Julekalenderens luker"></div>
+      </section>
+
+      <section class="view quiz-view" id="quiz-view" aria-labelledby="question-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" id="quiz-day-label">Luke</p>
+            <h2 id="question-title">Dagens spørsmål</h2>
+          </div>
+          <button class="button button-secondary" type="button" data-view="calendar">← Til kalenderen</button>
+        </div>
+        <div class="quiz-card">
+          <p class="question-text" id="question-text"></p>
+          <form id="answer-form" novalidate>
+            <label for="participant-name">Velg navnet ditt</label>
+            <div class="participant-picker" id="participant-picker">
+              <div class="participant-input-wrap">
+                <input id="participant-name" name="participant" role="combobox" aria-autocomplete="list"
+                  aria-haspopup="listbox" aria-expanded="false" aria-controls="participant-options"
+                  autocomplete="off" placeholder="Søk eller velg navnet ditt" required>
+                <button class="participant-toggle" id="participant-toggle" type="button"
+                  aria-label="Vis deltakerliste" aria-expanded="false">⌄</button>
+              </div>
+              <ul class="participant-options" id="participant-options" role="listbox" hidden></ul>
+            </div>
+            <p class="field-help">Skriv for å søke, eller trykk på pilen for å velge et navn.</p>
+
+            <label for="answer-input">Ditt svar</label>
+            <input id="answer-input" name="answer" type="text" placeholder="Skriv svaret her"
+              autocomplete="off" required>
+            <button class="button button-primary submit-button" id="submit-answer" type="submit">Send svar</button>
+          </form>
+          <div class="answer-result" id="answer-result" role="status" aria-live="polite" hidden></div>
+        </div>
+      </section>
+
+      <section class="view leaderboard-view" id="leaderboard-view" aria-labelledby="leaderboard-heading" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Poeng og deltakelse</p>
+            <h2 id="leaderboard-heading">Toppliste</h2>
+          </div>
+          <button class="button button-secondary" type="button" data-view="calendar">← Til kalenderen</button>
+        </div>
+        <div class="leaderboard-card">
+          <div class="leaderboard-header" aria-hidden="true">
+            <span>Navn</span><span>Riktige</span><span>Besvart</span>
+          </div>
+          <ol class="leaderboard-list" id="leaderboard-list"></ol>
+          <p class="empty-leaderboard" id="empty-leaderboard">Ingen har svart ennå. Lykke til!</p>
+        </div>
+      </section>
+    </main>
+    <footer>God jul og lykke til! <span aria-hidden="true">✦</span></footer>
+  </div>
+
+  <div class="gift-burst" id="gift-burst" aria-hidden="true"></div>
+</body>
+</html>

@@ -1,0 +1,3 @@
+[1117/101724.565:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: Ingen tilgang. (0x5)
+[1117/101819.564:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: Ingen tilgang. (0x5)
+[1117/101826.165:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: Ingen tilgang. (0x5)
