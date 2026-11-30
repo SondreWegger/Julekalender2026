@@ -604,7 +604,7 @@ function renderLeaderboard() {
     if (item.correct) person.correct += 1;
   }
   const sorted = [...people.values()].sort((a, b) =>
-    b.correct - a.correct || b.answered - a.answered || a.name.localeCompare(b.name, "nb")
+    b.correct - a.correct || a.name.localeCompare(b.name, "nb")
   );
   const topFive = sorted.slice(0, 5);
   empty.hidden = topFive.length > 0;
