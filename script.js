@@ -606,9 +606,9 @@ function renderLeaderboard() {
   const sorted = [...people.values()].sort((a, b) =>
     b.correct - a.correct || b.answered - a.answered || a.name.localeCompare(b.name, "nb")
   );
-  const topTen = sorted.slice(0, 10);
-  empty.hidden = topTen.length > 0;
-  for (const person of topTen) {
+  const topFive = sorted.slice(0, 5);
+  empty.hidden = topFive.length > 0;
+  for (const person of topFive) {
     const row = document.createElement("li");
     row.className = "leaderboard-row";
     const name = document.createElement("span");
