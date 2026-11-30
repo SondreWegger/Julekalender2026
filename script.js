@@ -154,6 +154,9 @@ const lockModal = document.getElementById("lock-modal");
 const lockForm = document.getElementById("lock-form");
 const lockCodeInput = document.getElementById("lock-code");
 const lockError = document.getElementById("lock-error");
+const lockHeading = document.getElementById("lock-heading");
+const lockDescription = document.getElementById("lock-description");
+const lockSubmitButton = document.getElementById("lock-submit");
 const cancelLockButton = document.getElementById("cancel-lock");
 const notice = document.getElementById("notice");
 const resetCode = "1973";
@@ -254,10 +257,14 @@ function resetCalendar() {
 }
 
 function openLockModal() {
-  if (doorsLocked) return;
   lockError.hidden = true;
   lockError.textContent = "";
   lockCodeInput.value = "";
+  lockHeading.textContent = doorsLocked ? "Lås opp lukene" : "Lås lukene";
+  lockDescription.textContent = doorsLocked
+    ? "Skriv inn passordet for å låse opp alle lukene."
+    : "Etter låsing kan bare dagens luke åpnes.";
+  lockSubmitButton.textContent = doorsLocked ? "Lås opp lukene" : "Lås lukene";
   lockModal.hidden = false;
   lockCodeInput.focus();
 }
@@ -267,13 +274,16 @@ function closeLockModal() {
 }
 
 function updateLockButton() {
-  openLockButton.textContent = doorsLocked ? "Lukene er låst" : "Lås lukene";
-  openLockButton.disabled = doorsLocked;
+  openLockButton.textContent = doorsLocked ? "Lås opp lukene" : "Lås lukene";
 }
 
-function lockDoors() {
-  doorsLocked = true;
-  localStorage.setItem(doorsLockedStorageKey, "true");
+function setDoorsLocked(locked) {
+  doorsLocked = locked;
+  if (locked) {
+    localStorage.setItem(doorsLockedStorageKey, "true");
+  } else {
+    localStorage.removeItem(doorsLockedStorageKey);
+  }
   renderCalendar();
   renderSinglePackage();
   updateLockButton();
@@ -748,7 +758,7 @@ lockForm.addEventListener("submit", (event) => {
     lockCodeInput.select();
     return;
   }
-  lockDoors();
+  setDoorsLocked(!doorsLocked);
 });
 openResetButton.addEventListener("click", openResetModal);
 cancelResetButton.addEventListener("click", closeResetModal);

@@ -126,14 +126,14 @@
   <div class="reset-modal" id="lock-modal" hidden>
     <div class="reset-dialog" role="dialog" aria-modal="true" aria-labelledby="lock-heading">
       <h2 id="lock-heading">Lås lukene</h2>
-      <p>Etter låsing kan bare dagens luke åpnes.</p>
+      <p id="lock-description">Etter låsing kan bare dagens luke åpnes.</p>
       <form id="lock-form">
         <label for="lock-code">Passord</label>
         <input id="lock-code" type="password" inputmode="numeric" autocomplete="off" required>
         <p class="reset-error" id="lock-error" role="alert" hidden></p>
         <div class="reset-actions">
           <button class="button button-secondary" id="cancel-lock" type="button">Avbryt</button>
-          <button class="button button-primary" type="submit">Lås lukene</button>
+          <button class="button button-primary" id="lock-submit" type="submit">Lås lukene</button>
         </div>
       </form>
     </div>
