@@ -15,6 +15,7 @@
     <div class="top-menu-panel">
       <button class="menu-action" id="open-single-package" type="button">Enkel pakke</button>
       <button class="menu-action" id="open-full-calendar" type="button">Hele kalenderen</button>
+      <button class="menu-action" id="open-lock" type="button">Lås lukene</button>
       <button class="menu-action" id="open-reset" type="button">Nullstill toppliste</button>
     </div>
   </details>
@@ -117,6 +118,22 @@
         <div class="reset-actions">
           <button class="button button-secondary" id="cancel-reset" type="button">Avbryt</button>
           <button class="button button-primary" type="submit">Nullstill</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="reset-modal" id="lock-modal" hidden>
+    <div class="reset-dialog" role="dialog" aria-modal="true" aria-labelledby="lock-heading">
+      <h2 id="lock-heading">Lås lukene</h2>
+      <p>Etter låsing kan bare dagens luke åpnes.</p>
+      <form id="lock-form">
+        <label for="lock-code">Passord</label>
+        <input id="lock-code" type="password" inputmode="numeric" autocomplete="off" required>
+        <p class="reset-error" id="lock-error" role="alert" hidden></p>
+        <div class="reset-actions">
+          <button class="button button-secondary" id="cancel-lock" type="button">Avbryt</button>
+          <button class="button button-primary" type="submit">Lås lukene</button>
         </div>
       </form>
     </div>

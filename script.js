@@ -137,6 +137,7 @@ const year = calendarYear === null || calendarYear === "auto"
   : Number(calendarYear);
 const storageKey = `julekalenderquiz-${year}`;
 const participantStorageKey = `julekalenderquiz-${year}-participants`;
+const doorsLockedStorageKey = `julekalenderquiz-${year}-doors-locked`;
 const today = new Date();
 const calendarGrid = document.getElementById("calendar-grid");
 const calendarView = document.getElementById("calendar-view");
@@ -148,6 +149,12 @@ const singlePackageLabel = document.getElementById("single-package-label");
 const singlePackageHint = document.getElementById("single-package-hint");
 const openSinglePackageButton = document.getElementById("open-single-package");
 const openFullCalendarButton = document.getElementById("open-full-calendar");
+const openLockButton = document.getElementById("open-lock");
+const lockModal = document.getElementById("lock-modal");
+const lockForm = document.getElementById("lock-form");
+const lockCodeInput = document.getElementById("lock-code");
+const lockError = document.getElementById("lock-error");
+const cancelLockButton = document.getElementById("cancel-lock");
 const notice = document.getElementById("notice");
 const resetCode = "1973";
 const resetModal = document.getElementById("reset-modal");
@@ -171,6 +178,7 @@ let answers = [];
 let currentDoor = null;
 let quizReturnView = calendarView;
 let leaderboardReturnView = calendarView;
+let doorsLocked = localStorage.getItem(doorsLockedStorageKey) === "true";
 let returnTimer = null;
 let isOpening = false;
 let activeParticipantIndex = -1;
@@ -243,6 +251,34 @@ function resetCalendar() {
   closeResetModal();
   document.querySelector(".top-menu")?.removeAttribute("open");
   showView(calendarView);
+}
+
+function openLockModal() {
+  if (doorsLocked) return;
+  lockError.hidden = true;
+  lockError.textContent = "";
+  lockCodeInput.value = "";
+  lockModal.hidden = false;
+  lockCodeInput.focus();
+}
+
+function closeLockModal() {
+  lockModal.hidden = true;
+}
+
+function updateLockButton() {
+  openLockButton.textContent = doorsLocked ? "Lukene er låst" : "Lås lukene";
+  openLockButton.disabled = doorsLocked;
+}
+
+function lockDoors() {
+  doorsLocked = true;
+  localStorage.setItem(doorsLockedStorageKey, "true");
+  renderCalendar();
+  renderSinglePackage();
+  updateLockButton();
+  closeLockModal();
+  closeTopMenu();
 }
 
 function loadCustomParticipants() {
@@ -375,6 +411,9 @@ function findAnswer(door, name) {
 }
 
 function isDoorAvailable(door) {
+  if (doorsLocked) {
+    return today.getMonth() === 11 && today.getDate() === door;
+  }
   return testingMode || today >= new Date(year, 11, door);
 }
 
@@ -428,7 +467,7 @@ function getSinglePackageDoor() {
   if (today.getMonth() === 11 && today.getDate() >= 1 && today.getDate() <= 24) {
     return today.getDate();
   }
-  return testingMode ? 1 : null;
+  return !doorsLocked && testingMode ? 1 : null;
 }
 
 function renderSinglePackage() {
@@ -479,6 +518,15 @@ function makeBurst(button) {
 
 function openDoor(door, button) {
   if (!isDoorAvailable(door)) {
+    if (doorsLocked) {
+      const todaysDoor = today.getMonth() === 11 && today.getDate() >= 1 && today.getDate() <= 24
+        ? today.getDate()
+        : null;
+      showNotice(todaysDoor === null
+        ? "Det er ingen luke som kan åpnes i dag."
+        : `I dag kan bare luke ${todaysDoor} åpnes.`);
+      return;
+    }
     showNotice(`Luke ${door} er låst til ${door}. desember ${year}.`);
     return;
   }
@@ -648,6 +696,7 @@ function initialize() {
   participantOptions.replaceChildren();
   renderCalendar();
   renderLeaderboard();
+  updateLockButton();
 }
 
 document.querySelectorAll("[data-view]").forEach((button) => {
@@ -685,6 +734,21 @@ openFullCalendarButton.addEventListener("click", () => {
   hideNotice();
   showView(calendarView);
   closeTopMenu();
+});
+openLockButton.addEventListener("click", openLockModal);
+cancelLockButton.addEventListener("click", closeLockModal);
+lockModal.addEventListener("click", (event) => {
+  if (event.target === lockModal) closeLockModal();
+});
+lockForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (lockCodeInput.value !== resetCode) {
+    lockError.textContent = "Feil passord. Prøv igjen.";
+    lockError.hidden = false;
+    lockCodeInput.select();
+    return;
+  }
+  lockDoors();
 });
 openResetButton.addEventListener("click", openResetModal);
 cancelResetButton.addEventListener("click", closeResetModal);
