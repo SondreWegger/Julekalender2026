@@ -181,7 +181,7 @@ const dateLine = document.getElementById("date-line");
 const views = [calendarView, singlePackageView, quizView, leaderboardView];
 let answers = [];
 let currentDoor = null;
-let quizReturnView = calendarView;
+let quizReturnView = singlePackageView;
 let leaderboardReturnView = calendarView;
 let doorsLocked = localStorage.getItem(doorsLockedStorageKey) === "true";
 let returnTimer = null;
@@ -561,7 +561,7 @@ function openDoor(door, button) {
   const packageButton = button || (!calendarView.hidden
     ? calendarGrid.querySelector(`[data-door="${door}"]`)
     : null);
-  quizReturnView = singlePackageView.hidden ? calendarView : singlePackageView;
+  quizReturnView = singlePackageView;
   const shouldAnimate = packageButton && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (shouldAnimate) {
     packageButton.classList.add("is-opening");
