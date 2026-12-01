@@ -736,6 +736,9 @@ document.querySelectorAll("[data-view]").forEach((button) => {
     } else if (button.closest("#leaderboard-view")) {
       if (leaderboardReturnView === singlePackageView) renderSinglePackage();
       showView(leaderboardReturnView);
+    } else if (button.closest("#quiz-view")) {
+      if (quizReturnView === singlePackageView) renderSinglePackage();
+      showView(quizReturnView);
     } else {
       showView(calendarView);
     }
