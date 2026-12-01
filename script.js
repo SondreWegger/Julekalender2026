@@ -48,6 +48,8 @@ Object.assign(questions, {
   18: { question: "Hvilken frukt deler mennesker omtrent halvparten av genene sine med?", answer: "Banan" },
 });
 
+questions[10].answer = "1126";
+
 // Bytt ut eksempelnavnene med navnene til deltakerne.
 const participants = ["Anders Haug Aadalen", "Anders Kjærstad", "Ann-Christin Gjerdalen", "Anne Margrethe Horsrud", "Bengt Magnussen", "Brynjar Thorsby", "Camila Salvesen Ly", "Christer Giske",
   "Dan Robert Granerud",
@@ -331,6 +333,18 @@ function normalizedName(name) {
 
 function normalizedAnswer(answer) {
   return answer.trim().replace(/\s+/g, " ").toLocaleLowerCase("nb-NO");
+}
+
+const alternativeAnswers = {
+  3: ["blåhval", "blåhvalen"],
+  7: ["klorofyll", "klorofyl"],
+  14: ["struts", "strutsen"],
+  18: ["banan", "bananen"],
+};
+
+function answerIsCorrect(door, answer) {
+  const acceptedAnswers = alternativeAnswers[door] || [questions[door].answer];
+  return acceptedAnswers.some((acceptedAnswer) => normalizedAnswer(answer) === normalizedAnswer(acceptedAnswer));
 }
 
 function renderParticipantOptions(query = participantInput.value) {
@@ -851,7 +865,7 @@ answerForm.addEventListener("submit", (event) => {
     answerInput.focus();
     return;
   }
-  const correct = normalizedAnswer(answer) === normalizedAnswer(questions[currentDoor].answer);
+  const correct = answerIsCorrect(currentDoor, answer);
   const record = {
     door: currentDoor,
     participant: selectedName.trim().replace(/\s+/g, " "),
